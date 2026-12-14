@@ -67,3 +67,7 @@ cargo oxide run --manifest-path 01-hello-world/01a-basic-vecadd/Cargo.toml
 ## License
 
 Apache-2.0. See `Cargo.toml`.
+
+## CI policy
+
+Never use GitHub Actions in this project. Do not create or commit `.github/workflows/` files, ever. If automation is needed, run it locally.
