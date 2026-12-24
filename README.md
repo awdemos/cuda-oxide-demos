@@ -1,100 +1,108 @@
 # cuda-oxide Demos
 
-Standalone demo projects showcasing [cuda-oxide](https://github.com/NVlabs/cuda-oxide) —
-a Rust-to-CUDA compiler that compiles single-source Rust to both PTX (GPU) and
-native host code.
+A Cargo workspace of small Rust examples that write GPU kernels with the [cuda-oxide](https://github.com/NVlabs/cuda-oxide) toolchain. Each example lives in its own numbered directory, from a basic vector addition through ported CUDA samples, machine learning inference, scientific computing, GPU data structures, multi-GPU work, and integrations with common Rust crates.
 
 ## Prerequisites
 
-- **cuda-oxide toolchain**: Install `cargo-oxide` and the required Rust nightly
-  toolchain. See the [cuda-oxide README](https://github.com/NVlabs/cuda-oxide) for setup.
-- **NVIDIA GPU**: sm_80+ (Ampere or newer) recommended.
+- **A `cuda-oxide` checkout next to this repository.** The workspace manifest declares path dependencies on `cuda-device`, `cuda-host`, `cuda-core`, and `cuda-async`, all pointing at `../cuda-oxide/crates/...`. Nothing in this repository vendors those crates, so nothing builds until that sibling directory exists. Clone cuda-oxide so the layout looks like this:
 
-## Building & Running
+  ```
+  parent/
+    cuda-oxide/
+    cuda-oxide-demos/
+  ```
 
-All demos are workspace members. Build and run with:
+- **A Rust toolchain new enough for edition 2024** with resolver version 3, which is what the workspace declares. Whatever extra toolchain setup cuda-oxide itself needs (including its `cargo-oxide` command) is documented in the [cuda-oxide README](https://github.com/NVlabs/cuda-oxide).
+- **An NVIDIA GPU and driver**, plus whatever CUDA setup cuda-oxide requires. Check the cuda-oxide docs for supported GPU architectures rather than assuming a specific compute capability.
+- **Multiple GPUs** for the `06-*` demos in the Multi-GPU section.
+
+## Building and running
+
+From the repository root, with the sibling `cuda-oxide` checkout in place:
 
 ```bash
-# Build everything
 cargo build --workspace
-
-# Run a specific demo
-cargo oxide run --manifest-path 01-hello-world/01a-basic-vecadd/Cargo.toml
-
-# Or from the workspace root (if cargo-oxide supports workspace member paths)
-cargo oxide run -p basic-vecadd
 ```
 
-## Demo Categories
+To run one demo, build it and then run the binary Cargo produces for that package, for example:
 
-### 01 — Hello World (Onboarding)
+```bash
+cargo run --manifest-path 01-hello-world/01a-basic-vecadd/Cargo.toml
+```
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `01a-basic-vecadd` | Vector addition | Kernel launch, DeviceBuffer, verification |
-| `01b-closure-params` | Closure arguments | Host closures captured by kernel |
-| `01c-generic-kernel` | Generic kernel | Monomorphization for f32/i32 |
-| `01d-cross-crate` | Cross-crate kernel | Library + binary separation |
+If cuda-oxide provides its own subcommand for launching GPU targets, follow the instructions in the cuda-oxide README instead; the exact command is not documented in this repository.
 
-### 02 — Ported CUDA Samples
+## Demo categories
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `02a-matrix-transpose` | Matrix transpose | Shared memory tiling, 2D indexing |
-| `02b-reduction` | Parallel reduction | Tree reduction, warp shuffle |
-| `02c-parallel-prefix-sum` | Prefix sum | Blelloch scan, shared memory |
-| `02d-convolution-2d` | 2D convolution | Stencil, boundary handling |
-| `02e-nbody` | N-body simulation | O(n²) pairwise forces, shared memory tiling |
+### 01: Hello World (onboarding)
 
-### 03 — ML Inference
+| Demo | Description |
+|------|-------------|
+| `01a-basic-vecadd` | Vector addition, the smallest end-to-end kernel launch |
+| `01b-closure-params` | Passing closure arguments into a kernel |
+| `01c-generic-kernel` | A generic kernel instantiated for more than one type |
+| `01d-cross-crate` | Kernel defined in a library crate and used from a binary crate; this is the one demo split into `lib` and `bin` workspace members |
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `03a-mnist-mlp` | MLP forward pass | FC → ReLU → Softmax |
-| `03b-transformer-attention` | Self-attention | Q·Kᵀ, softmax, attention weights |
-| `03c-conv2d-im2col` | Conv2D via im2col | im2col + GEMM pattern |
-| `03d-llm-kv-cache` | LLM KV cache | Async pipeline, cache management |
+### 02: Ported CUDA samples
 
-### 04 — Scientific Computing
+| Demo | Description |
+|------|-------------|
+| `02a-matrix-transpose` | Matrix transpose |
+| `02b-reduction` | Parallel reduction |
+| `02c-parallel-prefix-sum` | Prefix sum (scan) |
+| `02d-convolution-2d` | Two-dimensional convolution |
+| `02e-nbody` | N-body simulation with pairwise forces |
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `04a-heat-diffusion` | 2D heat equation | Stencil, double-buffering |
-| `04b-wave-equation` | 2D wave equation | Finite differences, time stepping |
-| `04c-monte-carlo-pi` | Pi estimation | Monte Carlo, atomics, RNG |
-| `04d-spmv` | Sparse mat-vec multiply | CSR format, indirect indexing |
-| `04e-conjugate-gradient` | CG solver | Iterative solver, dot products |
+### 03: Machine learning inference
 
-### 05 — GPU Data Structures
+| Demo | Description |
+|------|-------------|
+| `03a-mnist-mlp` | Forward pass of a multilayer perceptron (MLP) on MNIST |
+| `03b-transformer-attention` | Transformer self-attention |
+| `03c-conv2d-im2col` | 2D convolution expressed as image-to-column (im2col) plus matrix multiply |
+| `03d-llm-kv-cache` | Key-value (KV) cache handling for large language model (LLM) inference |
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `05a-prefix-tree` | Prefix tree | Parallel tree construction |
-| `05b-bvh-raytracer` | BVH ray tracing | Hierarchy traversal |
-| `05c-graph-traversal` | Graph BFS | Frontier expansion, atomics |
-| `05d-sorting-networks` | Bitonic sort | Compare-and-swap networks |
+### 04: Scientific computing
 
-### 06 — Multi-GPU
+| Demo | Description |
+|------|-------------|
+| `04a-heat-diffusion` | Two-dimensional heat diffusion |
+| `04b-wave-equation` | Two-dimensional wave equation |
+| `04c-monte-carlo-pi` | Monte Carlo estimate of pi |
+| `04d-spmv` | Sparse matrix-vector multiply |
+| `04e-conjugate-gradient` | Conjugate gradient iterative solver |
 
-| Demo | Description | Key Concepts |
-|------|-------------|-------------|
-| `06a-peer-access` | P2P memory | Inter-GPU communication |
-| `06b-nccl-wrapper` | NCCL allreduce | Multi-GPU collectives |
-| `06c-pipeline-parallel` | Pipeline parallelism | Async across GPUs |
+### 05: GPU data structures
 
-### 07 — Rust Ecosystem Integration
+| Demo | Description |
+|------|-------------|
+| `05a-prefix-tree` | Prefix tree (trie) |
+| `05b-bvh-raytracer` | Ray tracing over a bounding volume hierarchy (BVH) |
+| `05c-graph-traversal` | Graph traversal |
+| `05d-sorting-networks` | Sorting networks |
 
-| Demo | Description | Integrates With |
-|------|-------------|-----------------|
-| `07a-ndarray-bridge` | Zero-copy ndarray | `ndarray` crate |
-| `07b-image-processing` | GPU image filters | `image` crate |
-| `07c-random-numbers` | Parallel RNG | `rand` crate |
-| `07d-serde-kernels` | Serialized configs | `serde` crate |
+### 06: Multi-GPU
+
+These examples need more than one GPU.
+
+| Demo | Description |
+|------|-------------|
+| `06a-peer-access` | Peer-to-peer (P2P) memory access between GPUs |
+| `06b-nccl-wrapper` | Wrapping NCCL, NVIDIA's collective communication library, for all-reduce |
+| `06c-pipeline-parallel` | Pipeline parallelism across GPUs |
+
+### 07: Rust ecosystem integration
+
+| Demo | Description |
+|------|-------------|
+| `07a-ndarray-bridge` | Working with the `ndarray` crate |
+| `07b-image-processing` | Image filters using the `image` crate |
+| `07c-random-numbers` | Random number generation with the `rand` crate |
+| `07d-serde-kernels` | Serialized configuration with the `serde` crate |
 
 ## Notes
 
-- Demos use **path dependencies** pointing to a sibling `cuda-oxide/` directory.
-  To use published versions instead, edit `Cargo.toml` to replace the paths with
-  `git = "https://github.com/NVlabs/cuda-oxide.git"`.
-- Some demos (06-*, Hopper features) require multiple GPUs or specific hardware.
-  Check the doc comment at the top of each `main.rs` for requirements.
+- The four cuda-oxide dependencies are path dependencies. Switching to published or git sources is not a single-line change: each of `cuda-device`, `cuda-host`, `cuda-core`, and `cuda-async` would need its own source, and you should confirm in the cuda-oxide repository which of them are available that way.
+- Each demo's source is in `src/main.rs` (or `src/lib.rs` for `01d-cross-crate/lib`), which is the place to look for what a given example actually does.
+- `AGENTS.md` at the repository root contains guidance intended for coding agents working in this tree.
+- Licensed under Apache-2.0, as declared in `Cargo.toml` and `LICENSE`.
