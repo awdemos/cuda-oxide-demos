@@ -106,3 +106,12 @@ These examples need more than one GPU.
 - Each demo's source is in `src/main.rs` (or `src/lib.rs` for `01d-cross-crate/lib`), which is the place to look for what a given example actually does.
 - `AGENTS.md` at the repository root contains guidance intended for coding agents working in this tree.
 - Licensed under Apache-2.0, as declared in `Cargo.toml` and `LICENSE`.
+
+
+---
+
+## Related book
+
+**[CUDA Rust in Practice](https://leanpub.com/cuda-rust-in-practice)** by Andrew White: 32 chapters plus 7 appendices on writing SIMT and tensor-core GPU kernels in Rust with cuda-oxide and cuTile-rs: ownership, warps, tiling, GEMM, and fused attention.
+
+Read the free sample and details on [Leanpub](https://leanpub.com/cuda-rust-in-practice). Launch coupon link ($15, 100 copies): https://leanpub.com/cuda-rust-in-practice/c/CR15
