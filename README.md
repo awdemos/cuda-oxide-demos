@@ -1,12 +1,5 @@
 # cuda-oxide Demos
 
-<!-- product-intro-video -->
-<a href="https://github.com/awdemos/cuda-oxide-demos/releases/download/intro-video/awdemos-cuda-oxide-demos-intro.mp4"><img src="https://github.com/awdemos/cuda-oxide-demos/releases/download/intro-video/awdemos-cuda-oxide-demos-preview.gif" alt="CUDA Oxide Demos intro video preview (click for full video with sound)" width="100%"></a>
-
-<p align="center"><a href="https://github.com/awdemos/cuda-oxide-demos/releases/download/intro-video/awdemos-cuda-oxide-demos-intro.mp4">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/cuda-oxide-demos/releases/download/intro-video/awdemos-cuda-oxide-demos-poster.jpg">Poster image</a></p>
-<!-- /product-intro-video -->
-
-
 A Cargo workspace of small Rust examples that write GPU kernels with the [cuda-oxide](https://github.com/NVlabs/cuda-oxide) toolchain. Each example lives in its own numbered directory, from a basic vector addition through ported CUDA samples, machine learning inference, scientific computing, GPU data structures, multi-GPU work, and integrations with common Rust crates.
 
 ## Prerequisites
@@ -113,7 +106,6 @@ These examples need more than one GPU.
 - Each demo's source is in `src/main.rs` (or `src/lib.rs` for `01d-cross-crate/lib`), which is the place to look for what a given example actually does.
 - `AGENTS.md` at the repository root contains guidance intended for coding agents working in this tree.
 - Licensed under Apache-2.0, as declared in `Cargo.toml` and `LICENSE`.
-
 
 ---
 
