@@ -116,3 +116,10 @@ These examples need more than one GPU.
 Read the free sample and details on [Leanpub](https://leanpub.com/cuda-rust-in-practice). Launch coupon link ($15, 100 copies): https://leanpub.com/cuda-rust-in-practice/c/CR15
 
 All 5 of Andrew White's technical books are also available together in the [Systems and AI Engineering Bundle](https://leanpub.com/b/andrew-white-systems-ai-library) ($45, free samples on each book page).
+
+## Companion book
+
+These examples come from the companion materials for *CUDA Rust in Practice* by Andrew White:
+
+- Companion repo: https://github.com/awdemos/cuda-rust-in-practice
+- Book on Leanpub (free short sample available): https://leanpub.com/cuda-rust-in-practice
