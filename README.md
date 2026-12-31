@@ -1,5 +1,7 @@
 # cuda-oxide Demos
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 A Cargo workspace of small Rust examples that write GPU kernels with the [cuda-oxide](https://github.com/NVlabs/cuda-oxide) toolchain. Each example lives in its own numbered directory, from a basic vector addition through ported CUDA samples, machine learning inference, scientific computing, GPU data structures, multi-GPU work, and integrations with common Rust crates.
 
 ## Prerequisites
